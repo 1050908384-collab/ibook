@@ -619,7 +619,7 @@ def build_run_manifest(run_id: str, case: Dict[str, str]) -> Dict[str, Any]:
         if not v:
             return True
         s = str(v).strip().lower()
-        return s in {"", "your-deepseek-api-key", "sk-yourkey", "xxx", "xxxxxx",
+        return s in {"", "your-deepseek-api-key", "sk-yourkey", "xxx", "xxxxx", "xxxxxx",
                       "replace_me", "replace-with-your-key", "changeme", "change_me"}
 
     has_deepseek_key = (

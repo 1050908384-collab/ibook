@@ -72,7 +72,7 @@ DeepSeek 最小必填配置：
 
 ```env
 LLM_PROVIDER=deepseek
-DEEPSEEK_API_KEY=your-deepseek-api-key
+DEEPSEEK_API_KEY=XXXXX
 DEEPSEEK_API_BASE=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-chat
 ```

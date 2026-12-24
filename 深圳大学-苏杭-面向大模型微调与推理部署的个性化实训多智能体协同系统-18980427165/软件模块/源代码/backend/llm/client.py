@@ -276,6 +276,7 @@ class LLMClient:
             "placeholder",
             "xxx",
             "xxxx",
+            "xxxxx",
         }
         normalized = (self.deepseek_api_key or "").strip().strip('"').strip("'").lower()
         result = (

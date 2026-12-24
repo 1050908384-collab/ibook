@@ -24,7 +24,7 @@ for p in (str(ROOT), str(BACKEND)):
         sys.path.insert(0, p)
 
 os.environ.setdefault("LLM_PROVIDER", "deepseek")
-os.environ.setdefault("DEEPSEEK_API_KEY", "sk-placeholder-nocall")
+os.environ.setdefault("DEEPSEEK_API_KEY", "XXXXX")
 
 
 SOURCE_LINUX = """\

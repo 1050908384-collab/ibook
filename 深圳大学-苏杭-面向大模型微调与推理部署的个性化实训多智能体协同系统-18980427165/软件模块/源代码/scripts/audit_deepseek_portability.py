@@ -80,12 +80,16 @@ def main():
     # 模板占位符
     for place, kv in [("root/.env.example", re_kv), ("backend/.env.example", be_kv)]:
         key = kv.get("DEEPSEEK_API_KEY", "")
-        C(place, "DEEPSEEK_API_KEY 模板是 your- 占位（不会提交真密钥）", key.startswith("your-"), f"当前前缀={key[:20]!r}")
+        C(place, "DEEPSEEK_API_KEY 模板使用 XXXXX 占位符", key.strip().upper() == "XXXXX")
 
     # 实际 live：API_KEY 不得占位
     if "DEEPSEEK_API_KEY" in lv_kv:
         k = lv_kv["DEEPSEEK_API_KEY"]
-        C("backend/.env live", "DEEPSEEK_API_KEY 实际值非占位符（云端调用不会 401）", not (k.lower().startswith("your-") or k.strip() == ""), f"前缀={k[:16]}…")
+        normalized = k.strip().lower()
+        is_configured = bool(normalized) and not normalized.startswith(
+            ("your-", "your_", "sk-your", "xxx", "placeholder")
+        )
+        C("backend/.env live", "DEEPSEEK_API_KEY 实际值非占位符", is_configured)
     else:
         C("backend/.env live", "DEEPSEEK_API_KEY 实际值非占位符", False, "backend/.env 缺失 DEEPSEEK_API_KEY 字段")
 

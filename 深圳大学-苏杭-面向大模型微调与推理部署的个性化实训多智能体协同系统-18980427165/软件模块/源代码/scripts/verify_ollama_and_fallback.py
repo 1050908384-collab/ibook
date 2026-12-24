@@ -129,14 +129,14 @@ print(f"  S2c 结果: {'✅ PASS' if s2c_ok else '❌ FAIL'}")
 
 # ========== S3) DeepSeek 凭证检查：占位符 → _has_deepseek_credentials=False → 直接走 Ollama ==========
 print(f"\n{SUB}")
-print("【S3】凭证为占位符（your-deepseek-api-key）时：应判定为 False，不走 DeepSeek 直接返回 Ollama 结果...")
+print("【S3】凭证为占位符（XXXXX）时：应判定为 False，不走 DeepSeek 直接返回 Ollama 结果...")
 orig_key = settings.DEEPSEEK_API_KEY
-settings.DEEPSEEK_API_KEY = "your-deepseek-api-key"
+settings.DEEPSEEK_API_KEY = "XXXXX"
 settings.LLM_FALLBACK_PROVIDER = "ollama"
 c_s3 = LLMClient()
 hasc = c_s3._has_deepseek_credentials()
 fallback = c_s3._can_fallback_to_ollama()
-print(f"  key = 'your-deepseek-api-key' → _has_deepseek_credentials = {hasc} (期望 False)")
+print(f"  key = 'XXXXX' → _has_deepseek_credentials = {hasc} (期望 False)")
 print(f"  LLM_FALLBACK_PROVIDER='ollama' → _can_fallback_to_ollama = {fallback} (期望 True)")
 s3_ok = (hasc == False) and (fallback == True)
 async def run_s3():

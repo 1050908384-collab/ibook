@@ -30,7 +30,7 @@ for p in (str(ROOT), str(BACKEND)):
 # 1) 环境补丁：避免 deterministic.py 里 LLMClient / 数据库依赖在 import 阶段崩溃
 # ------------------------------------------------------------------
 os.environ.setdefault("LLM_PROVIDER", "deepseek")
-os.environ.setdefault("DEEPSEEK_API_KEY", "sk-placeholder-nocall")   # 占位即可，不会被真实调用
+os.environ.setdefault("DEEPSEEK_API_KEY", "XXXXX")   # 占位即可，不会被真实调用
 os.environ.setdefault("DEEPSEEK_MODEL", "deepseek-v4-flash")
 os.environ.setdefault("EXECUTION_MODE", "hybrid")
 os.environ.setdefault("BLOCK_PIPELINE_ENABLED", "true")

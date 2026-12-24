@@ -46,7 +46,7 @@
 | 检查项 | 要求 | 违规示例 | 正确示例 | severity |
 |:---|:---|:---|:---|:---|
 | 路径 | 禁止硬编码绝对路径 | `pd.read_csv("/root/data/train.csv")` | `DATA_DIR = os.getenv("DATA_DIR", "./data")` | critical |
-| 密钥/账号 | 禁止硬编码 | `API_KEY = "sk-xxx"` | `API_KEY = os.getenv("API_KEY")` | critical |
+| 密钥/账号 | 禁止硬编码 | `API_KEY = "XXXXX"` | `API_KEY = os.getenv("API_KEY")` | critical |
 | GPU 设备 | 禁止硬编码设备号 | `torch.cuda.set_device(0)` | `device = torch.device("cuda" if torch.cuda.is_available() else "cpu")` | major |
 | API 时效 | 用 PyTorch 2.x 写法 | `model.cuda()` | `model.to(device)` | major |
 
@@ -128,14 +128,14 @@ import torch
 from transformers import AutoModelForCausalLM
 model = AutoModelForCausalLM.from_pretrained("/root/models/Llama-2-7b")
 model = model.cuda()
-API_KEY = "sk-xxxxxxxxxxxx"
+API_KEY = "XXXXX"
 ```
 
 **问题清单**：
 | error_type | severity | location | suggestion |
 |:---|:---|:---|:---|
 | `path_hardcoded` | critical | `from_pretrained` 调用 | 用 `os.getenv("MODEL_PATH")` 替代硬编码路径 |
-| `secret_hardcoded` | critical | `API_KEY = "sk-xxx"` | 用 `os.getenv("API_KEY")`，禁止密钥进代码 |
+| `secret_hardcoded` | critical | `API_KEY = "XXXXX"` | 用 `os.getenv("API_KEY")`，禁止密钥进代码 |
 | `missing_exception_handler` | major | `from_pretrained` 调用块 | 用 try-except 包裹，捕获 OSError 并记录日志 |
 | `api_deprecated` | major | `model.cuda()` | 改为 `model.to(device)`，device 由 `torch.device` 统一管理 |
 

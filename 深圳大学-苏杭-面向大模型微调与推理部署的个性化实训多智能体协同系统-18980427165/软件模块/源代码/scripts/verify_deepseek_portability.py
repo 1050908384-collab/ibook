@@ -40,7 +40,7 @@ print("  T1 ✅ PASS")
 # -------- T2: 占位符凭证判定 + 自动 Ollama --------
 print("\n【T2/5】占位符 Key 判定 → 自动走 Ollama ...")
 # 强制覆盖为占位符
-settings.DEEPSEEK_API_KEY = "your-deepseek-api-key"
+settings.DEEPSEEK_API_KEY = "XXXXX"
 settings.LLM_PROVIDER = "deepseek"
 settings.LLM_FALLBACK_PROVIDER = "ollama"
 
@@ -92,7 +92,7 @@ print("  T3 ✅ PASS（自动 Ollama 回退生效）")
 
 # -------- T4: complete_sync 同步路径 & chat 路径 --------
 print("\n【T4/5】同步路径 complete_sync + chat 路径验证...")
-settings.DEEPSEEK_API_KEY = "your-deepseek-api-key"  # 占位符，直接 Ollama
+settings.DEEPSEEK_API_KEY = "XXXXX"  # 占位符，直接 Ollama
 c4 = LLMClient()
 
 msgs = [
@@ -141,7 +141,7 @@ print("\n" + "=" * 70)
 print("  🎉 全部 5/5 项验证通过！修复效果综合确认：")
 print("=" * 70)
 print("  ✅ 本地代理端口自动探测（7890 等 7 个端口，200ms/端口）")
-print("  ✅ 占位符 Key（your-deepseek-api-key）不会误判为真凭证")
+print("  ✅ 占位符 Key（XXXXX）不会误判为真凭证")
 print("  ✅ Key 有效但 DeepSeek 不通 → 自动回退本地 Ollama")
 print("  ✅ complete / chat / complete_sync 三条路径都能触发回退")
 print("  ✅ LLM_FALLBACK_PROVIDER=\"\" 安全关闭回退，不乱跑 Ollama")
